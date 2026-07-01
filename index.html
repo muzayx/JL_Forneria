@@ -1,0 +1,657 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J&amp;L Forneria — Pizza Artesanal</title>
+  <link rel="icon" type="image/x-icon" href="images/icone.ico">
+  <meta name="description"
+    content="J&L Forneria — pizzas artesanais feitas com tempo, ingredientes e amor. Peça pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Jost:wght@300;400;500;600;700&family=Caveat:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#100C09',
+            ink2: '#17110C',
+            espresso: '#1E1610',
+            espresso2: '#271C14',
+            wood: '#3C2C1D',
+            gold: '#C9A15A',
+            goldlight: '#EAD6A6',
+            golddeep: '#8F6B2E',
+            cream: '#F7F0E2',
+            creamdim: '#D8CBB2',
+            ember: '#B4432A',
+            emberlight: '#D97A57',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            body: ['Jost', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            floatEmber: {
+              '0%': { transform: 'translateY(0) translateX(0)', opacity: '0' },
+              '10%': { opacity: '1' },
+              '100%': { transform: 'translateY(-420px) translateX(20px)', opacity: '0' },
+            },
+          },
+          animation: {
+            marquee: 'marquee 38s linear infinite',
+            ember: 'floatEmber 6s ease-in infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #C9A15A;
+      color: #100C09;
+    }
+
+    :focus-visible {
+      outline: 2px solid #EAD6A6;
+      outline-offset: 3px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: #C9A15A;
+      display: inline-block;
+    }
+    .eyebrow-both::before, .eyebrow-both::after { content: ''; width: 22px; height: 1px; background: #C9A15A; display: inline-block; }
+
+    .nav-links {
+      transition: transform .4s cubic-bezier(.16, .8, .24, 1);
+    }
+
+    @media (max-width: 767px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100svh;
+        width: min(78vw, 320px);
+        transform: translateX(100%);
+      }
+
+      .nav-links.open {
+        transform: translateX(0);
+      }
+    }
+
+    .nav-toggle span,
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: #F7F0E2;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+
+    .nav-toggle span {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .nav-toggle span::before {
+      content: '';
+      top: -9px;
+    }
+
+    .nav-toggle span::after {
+      content: '';
+      top: 9px;
+    }
+
+    .nav-toggle.open span {
+      background: transparent;
+    }
+
+    .nav-toggle.open span::before {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .nav-toggle.open span::after {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .nav-underline {
+      position: relative;
+    }
+
+    .nav-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: #C9A15A;
+      transition: width .3s ease;
+    }
+
+    .nav-underline:hover::after {
+      width: 100%;
+    }
+
+    .ember-particle {
+      position: absolute;
+      bottom: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, #EAD6A6, #B4432A 70%);
+      box-shadow: 0 0 8px 1px rgba(180, 67, 42, .6);
+    }
+
+    .price-swap {
+      transition: opacity .15s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-ink text-cream font-body font-light leading-relaxed overflow-x-hidden">
+
+  <!-- ================= NAV ================= -->
+  <header class="fixed top-0 left-0 right-0 z-[1000] py-5 transition-all duration-300" id="siteNav">
+    <div class="max-w-[1180px] mx-auto px-7 flex items-center justify-between gap-5">
+      <a href="#top" class="flex items-center gap-3">
+        <img src="images/logo.png" alt="J&amp;L Forneria"
+          class="w-11 h-11 rounded-full object-cover transition-all duration-300" id="navLogo">
+        <span class="font-display text-lg tracking-wide">J<span class="text-gold">&amp;</span>L Forneria</span>
+      </a>
+      <nav
+        class="nav-links flex flex-col md:flex-row items-start md:items-center gap-7 md:gap-9 bg-ink2 md:bg-transparent border-l md:border-l-0 border-wood/40 p-10 md:p-0 z-[1100]"
+        id="navLinks">
+        <button id="closeNav" class="md:hidden absolute top-6 right-6 text-creamdim hover:text-gold transition-colors" aria-label="Fechar menu">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <a href="#cardapio"
+          class="nav-underline text-sm tracking-[0.12em] uppercase text-creamdim hover:text-goldlight transition-colors">Cardápio</a>
+        <a href="#sobre"
+          class="nav-underline text-sm tracking-[0.12em] uppercase text-creamdim hover:text-goldlight transition-colors">Sobre</a>
+        <a href="#pedido"
+          class="nav-underline text-sm tracking-[0.12em] uppercase text-creamdim hover:text-goldlight transition-colors">Contato</a>
+        <a href="https://instagram.com/jl_forneria" target="_blank" rel="noopener"
+          class="nav-underline text-sm tracking-[0.12em] uppercase text-creamdim hover:text-goldlight transition-colors">Instagram</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <a class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-medium rounded-sm bg-gradient-to-br from-goldlight via-gold to-golddeep text-[#1B1206] shadow-[0_10px_24px_-8px_rgba(201,161,90,0.55)] hover:-translate-y-0.5 transition-transform"
+          href="https://wa.me/5519989164782" target="_blank" rel="noopener">Peça agora</a>
+        <button class="nav-toggle md:hidden relative w-8 h-6" id="navToggle"
+          aria-label="Abrir menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="relative min-h-[100svh] flex items-center pt-32 pb-20 overflow-hidden" id="top">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1536622308015-0740925b8221?fm=jpg&q=80&w=2200&auto=format&fit=crop"
+        alt="" class="w-full h-full object-cover opacity-45">
+      <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/80 to-ink"></div>
+      <div
+        class="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(180,67,42,0.22),transparent_65%)]">
+      </div>
+    </div>
+
+
+    <div class="relative max-w-[1180px] mx-auto px-7 text-center">
+      <span class="eyebrow-both inline-flex items-center gap-2.5 text-xs tracking-[0.28em] uppercase text-gold font-medium">Desde <span class="current-year"></span> · Pizza Artesanal</span>
+      <h1 class="font-display font-medium text-[clamp(2.6rem,8vw,5.2rem)] leading-[1.05] mt-6">
+        J<span class="text-ember">&amp;</span>L Forneria
+        <span class="block font-hand text-gold text-[0.42em] mt-2 font-normal">Pizza Artesanal</span>
+      </h1>
+      <p class="font-display italic text-goldlight text-lg md:text-xl mt-6">Pizzas feitas com tempo, ingredientes e
+        amor.</p>
+      <p class="max-w-xl mx-auto mt-4 text-creamdim text-[15px] md:text-base">Massa de fermentação lenta, recheios
+        selecionados e o cuidado de uma pizzaria de família — do forno direto pra sua mesa.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+        <a href="#cardapio"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm tracking-[0.14em] uppercase font-medium rounded-sm bg-gradient-to-br from-goldlight via-gold to-golddeep text-[#1B1206] shadow-[0_10px_24px_-8px_rgba(201,161,90,0.55)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-8px_rgba(201,161,90,0.7)] transition-all w-full sm:w-auto">Ver
+          Cardápio</a>
+        <a href="https://wa.me/5519989164782" target="_blank" rel="noopener"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm tracking-[0.14em] uppercase font-medium rounded-sm border border-wood text-cream hover:border-gold hover:text-goldlight hover:-translate-y-0.5 transition-all w-full sm:w-auto">Pedir
+          pelo WhatsApp</a>
+      </div>
+    </div>
+
+    <div
+      class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-creamdim/70">
+      <span>Role a página</span>
+      <span class="w-px h-8 bg-gradient-to-b from-gold to-transparent"></span>
+    </div>
+  </section>
+
+  <!-- ================= CARDÁPIO ================= -->
+  <section class="py-24 md:py-36 border-y border-gold/10" id="cardapio">
+    <div class="max-w-[1180px] mx-auto px-7">
+      <div class="max-w-2xl mb-10">
+        <span
+          class="eyebrow inline-flex items-center gap-2.5 text-xs tracking-[0.28em] uppercase text-gold font-medium">Cardápio</span>
+        <h2 class="font-display font-medium text-[clamp(2rem,4.5vw,3rem)] mt-4">Escolha o tamanho,<br>escolha o sabor.
+        </h2>
+        <p class="text-creamdim text-[15px] mt-4">Pizzas salgadas disponíveis em dois tamanhos. Broto rende 4 pedaços
+          (aprox. 15cm) e a Grande rende 8 pedaços (aprox. 30cm) — ideal pra dividir.</p>
+      </div>
+
+      <div class="mb-14">
+        <div class="inline-flex border border-wood rounded-sm overflow-hidden" role="group"
+          aria-label="Escolha o tamanho da pizza">
+          <button type="button" data-size="broto"
+            class="size-btn active px-6 py-3 text-xs tracking-[0.12em] uppercase font-medium bg-gold text-[#1B1206] transition-colors">Broto
+            · 4 pedaços</button>
+          <button type="button" data-size="grande"
+            class="size-btn px-6 py-3 text-xs tracking-[0.12em] uppercase font-medium text-creamdim hover:text-goldlight transition-colors">Grande
+            · 8 pedaços</button>
+        </div>
+        <p class="text-xs tracking-wide uppercase text-creamdim mt-3" id="sizeNote">Mostrando preços da pizza Broto
+          (aprox. 15cm).</p>
+      </div>
+
+      <!-- featured -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <article class="bg-espresso border border-gold/10 rounded-md overflow-hidden hover:border-gold/40 transition-colors">
+          <div class="h-44 overflow-hidden"><img src="images/pizza_calabresa.png" alt="Pizza Calabresa"
+              class="w-full h-full object-cover"></div>
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h4 class="font-display text-lg">Calabresa</h4>
+              <span class="price font-display text-xl text-goldlight whitespace-nowrap" data-broto="R$ 29,99"
+                data-grande="R$ 42,99">R$ 29,99</span>
+            </div>
+            <p class="text-creamdim text-[13px] leading-relaxed">Calabresa fatiada e cebola roxa.</p>
+          </div>
+        </article>
+        <article class="bg-espresso border border-gold/10 rounded-md overflow-hidden hover:border-gold/40 transition-colors">
+          <div class="h-44 overflow-hidden"><img src="images/pizza_moda_da_casa.png" alt="Sugestão da casa"
+              class="w-full h-full object-cover"></div>
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h4 class="font-display text-lg">Moda da Casa</h4>
+              <span class="price font-display text-xl text-goldlight whitespace-nowrap" data-broto="R$ 36,99"
+                data-grande="R$ 52,99">R$ 36,99</span>
+            </div>
+            <p class="text-creamdim text-[13px] leading-relaxed">Frango, queijo, presunto, tomate e catupiry.</p>
+          </div>
+        </article>
+        <article class="bg-espresso border border-gold/10 rounded-md overflow-hidden hover:border-gold/40 transition-colors">
+          <div class="h-44 overflow-hidden"><img src="images/pizza_lombo.png" alt="Pizza Lombo Canadense"
+              class="w-full h-full object-cover"></div>
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h4 class="font-display text-lg">Lombo Canadense</h4>
+              <span class="price font-display text-xl text-goldlight whitespace-nowrap" data-broto="R$ 39,99"
+                data-grande="R$ 56,99">R$ 39,99</span>
+            </div>
+            <p class="text-creamdim text-[13px] leading-relaxed">Lombo canadense, queijo, catupiry e cebola.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- rest of salgadas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-1 mt-5">
+        <article class="py-4 border-b border-gold/10">
+          <div class="flex justify-between items-baseline gap-3">
+            <h4 class="font-display text-base">Calabresa Especial</h4><span
+              class="price font-display text-lg text-goldlight" data-broto="R$ 36,99" data-grande="R$ 52,99">R$
+              36,99</span>
+          </div>
+          <p class="text-creamdim text-[13px] mt-1">Calabresa, catupiry, cebola e queijo.</p>
+        </article>
+        <article class="py-4 border-b border-gold/10">
+          <div class="flex justify-between items-baseline gap-3">
+            <h4 class="font-display text-base">Frangopiry</h4><span class="price font-display text-lg text-goldlight"
+              data-broto="R$ 29,99" data-grande="R$ 42,99">R$ 29,99</span>
+          </div>
+          <p class="text-creamdim text-[13px] mt-1">Frango desfiado e catupiry.</p>
+        </article>
+        <article class="py-4 border-b border-gold/10">
+          <div class="flex justify-between items-baseline gap-3">
+            <h4 class="font-display text-base">Franbacon</h4><span class="price font-display text-lg text-goldlight"
+              data-broto="R$ 36,99" data-grande="R$ 52,99">R$ 36,99</span>
+          </div>
+          <p class="text-creamdim text-[13px] mt-1">Frango, queijo, bacon e catupiry.</p>
+        </article>
+        <article class="py-4 border-b border-gold/10">
+          <div class="flex justify-between items-baseline gap-3">
+            <h4 class="font-display text-base">Frango Caipira</h4><span
+              class="price font-display text-lg text-goldlight" data-broto="R$ 36,99" data-grande="R$ 52,99">R$
+              36,99</span>
+          </div>
+          <p class="text-creamdim text-[13px] mt-1">Frango, milho, calabresa ralada e batata palha.</p>
+        </article>
+        <article class="py-4 border-b border-gold/10">
+          <div class="flex justify-between items-baseline gap-3">
+            <h4 class="font-display text-base">Mussarela</h4><span class="price font-display text-lg text-goldlight"
+              data-broto="R$ 29,99" data-grande="R$ 42,99">R$ 29,99</span>
+          </div>
+          <p class="text-creamdim text-[13px] mt-1">Muçarela generosa, do jeito clássico.</p>
+        </article>
+        <article class="py-4 border-b border-gold/10">
+          <div class="flex justify-between items-baseline gap-3">
+            <h4 class="font-display text-base">Milho</h4><span class="price font-display text-lg text-goldlight"
+              data-broto="R$ 29,99" data-grande="R$ 42,99">R$ 29,99</span>
+          </div>
+          <p class="text-creamdim text-[13px] mt-1">Milho verde e queijo.</p>
+        </article>
+        <article class="py-4 border-b border-gold/10">
+          <div class="flex justify-between items-baseline gap-3">
+            <h4 class="font-display text-base">Portuguesa</h4><span class="price font-display text-lg text-goldlight"
+              data-broto="R$ 34,99" data-grande="R$ 47,99">R$ 34,99</span>
+          </div>
+          <p class="text-creamdim text-[13px] mt-1">Presunto, queijo, milho, ervilha e ovo.</p>
+        </article>
+      </div>
+
+      <div class="mt-8 bg-espresso2 border border-gold/15 rounded-md p-6 flex items-center gap-6 flex-wrap">
+        <img src="images/borda.jpg" alt="Borda recheada Catupiry Scala"
+          class="w-16 h-16 rounded-full object-cover shrink-0">
+        <div class="flex-1 min-w-[200px]">
+          <strong class="font-display text-lg text-goldlight block">Acréscimo de Borda — Catupiry Scala</strong>
+          <p class="text-creamdim text-[13px] mt-1">Peça sua pizza com borda recheada, broto ou grande.</p>
+        </div>
+        <span class="font-display text-xl text-goldlight whitespace-nowrap">+ R$ 10,00</span>
+      </div>
+
+      <!-- doces -->
+      <div class="flex items-baseline justify-between flex-wrap gap-3 mt-24 mb-8">
+        <h3 class="font-display text-[clamp(1.5rem,3vw,2rem)]">Pizzas Doces</h3>
+        <span class="text-xs tracking-[0.1em] uppercase text-creamdim">Disponíveis só no tamanho broto · 4
+          pedaços</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="bg-espresso border border-gold/10 rounded-md overflow-hidden hover:border-gold/40 transition-colors">
+          <div class="h-52 overflow-hidden"><img src="images/pizza_chocolate.jpg" alt="Pizza Chocolate ao Leite"
+              class="w-full h-full object-cover"></div>
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h4 class="font-display text-lg">Chocolate ao Leite</h4><span
+                class="font-display text-xl text-goldlight">R$ 32,00</span>
+            </div>
+            <p class="text-creamdim text-[13px]">Chocolate ao leite cremoso.</p>
+          </div>
+        </article>
+        <article class="bg-espresso border border-gold/10 rounded-md overflow-hidden hover:border-gold/40 transition-colors">
+          <div class="h-52 overflow-hidden"><img src="images/pizza_morango.jpg" alt="Pizza Chocolate com Morango"
+              class="w-full h-full object-cover"></div>
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h4 class="font-display text-lg">Chocolate com Morango</h4><span
+                class="font-display text-xl text-goldlight">R$ 36,00</span>
+            </div>
+            <p class="text-creamdim text-[13px]">Chocolate ao leite com morangos frescos.</p>
+          </div>
+        </article>
+        <article class="bg-espresso border border-gold/10 rounded-md overflow-hidden hover:border-gold/40 transition-colors">
+          <div class="h-52 overflow-hidden"><img src="images/pizza_coco.jpg" alt="Pizza Prestígio"
+              class="w-full h-full object-cover"></div>
+          <div class="p-6">
+            <div class="flex justify-between items-baseline gap-3 mb-2">
+              <h4 class="font-display text-lg">Prestígio</h4><span class="font-display text-xl text-goldlight">R$
+                32,00</span>
+            </div>
+            <p class="text-creamdim text-[13px]">Chocolate ao leite com coco ralado.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- bebidas -->
+      <div class="mt-24 mb-8">
+        <h3 class="font-display text-[clamp(1.5rem,3vw,2rem)]">Bebidas</h3>
+      </div>
+      <div class="bg-espresso border border-dashed border-wood rounded-md p-8 flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <h4 class="font-display text-lg">Refrigerante 2L</h4>
+          <p class="text-creamdim text-[13px] mt-1">Sabores variados, geladinho pra acompanhar.</p>
+        </div>
+        <div class="text-right">
+          <div class="font-display text-2xl text-goldlight">A partir de R$ 8,00</div>
+          <small class="text-xs text-creamdim">consulte os sabores</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOBRE ================= -->
+  <section class="py-24 md:py-36 bg-ink2 border-y border-gold/10" id="sobre">
+    <div class="max-w-[1180px] mx-auto px-7">
+      <div class="mb-16 md:mb-20 max-w-2xl">
+        <span
+          class="eyebrow inline-flex items-center gap-2.5 text-xs tracking-[0.28em] uppercase text-gold font-medium">Nossa
+          História</span>
+        <h2 class="font-display font-medium text-[clamp(2rem,4.5vw,3rem)] mt-4">Mais que pizzas,<br>criamos legados.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- intro -->
+        <div class="lg:col-span-12 bg-gradient-to-br from-espresso2 to-espresso border border-gold/15 rounded-md p-9 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h3 class="font-display text-2xl md:text-3xl text-goldlight mb-2">A J&amp;L Forneria é um negócio de
+              família.</h3>
+            <p class="text-creamdim text-[15px] max-w-xl">O "J" é da Jade, o "L" é da Luna — nossas duas filhas, e o
+              motivo de tudo isso ter começado.</p>
+          </div>
+          <div class="flex gap-4 font-hand text-2xl text-gold shrink-0">
+            <span>Jade ♡</span><span>Luna ♡</span>
+          </div>
+        </div>
+        <!-- row 1 -->
+        <div class="lg:col-span-5 rounded-md overflow-hidden">
+          <img src="images/jade_luna_pizza.png" alt="Jade e Luna fazendo pizza"
+            class="w-full h-full object-cover min-h-[260px]">
+        </div>
+        <div class="lg:col-span-7 order-2 bg-espresso border border-gold/10 rounded-md p-9 md:p-12 flex flex-col justify-center">
+          <span class="inline-block text-xs tracking-[0.14em] uppercase text-gold mb-3">Somos pais. Sonhadores.</span>
+          <h3 class="font-display text-2xl md:text-3xl mb-3">E empreendedores.</h3>
+          <p class="text-creamdim text-[15px] leading-relaxed max-w-md mb-3">Estamos construindo mais que uma pizzaria —
+            estamos construindo um futuro para nossas filhas, uma pizza de cada vez.</p>
+          <p class="text-creamdim text-[15px] leading-relaxed max-w-md">Trabalhar hoje para que, amanhã, elas só
+            precisem cuidar do que construímos com amor.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-16 md:mt-20 max-w-2xl mx-auto">
+        <p class="font-display italic text-2xl md:text-3xl text-goldlight">"Esse não é só o nosso sonho. É o delas."</p>
+        <div class="mt-5 text-creamdim text-sm tracking-wide">J&amp;L Forneria — de geração em geração, com amor,
+          propósito e pizza.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PEDIDO / CONTATO ================= -->
+  <section class="relative py-28 md:py-40 text-center overflow-hidden" id="pedido">
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(180,67,42,0.28),transparent_65%)]">
+    </div>
+    <div class="relative max-w-[1180px] mx-auto px-7">
+      <span
+        class="eyebrow inline-flex items-center gap-2.5 text-xs tracking-[0.28em] uppercase text-gold font-medium">Peça
+        a sua</span>
+      <h2 class="font-display font-medium text-[clamp(2rem,5vw,3.4rem)] mt-5 mb-5">Direto pelo WhatsApp,<br>quentinha na
+        sua casa.</h2>
+      <p class="max-w-lg mx-auto text-creamdim text-[15px] leading-relaxed mb-10">Faça seu pedido pelo WhatsApp e
+        consulte a taxa de entrega para a sua região.</p>
+      <a href="https://wa.me/5519989164782" target="_blank" rel="noopener"
+        class="inline-flex items-center gap-2.5 px-9 py-4 text-sm tracking-[0.14em] uppercase font-medium rounded-sm bg-gradient-to-br from-goldlight via-gold to-golddeep text-[#1B1206] shadow-[0_10px_24px_-8px_rgba(201,161,90,0.55)] hover:-translate-y-0.5 transition-transform">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.32-1.96 1.4-.5.08-1.14.11-1.84-.12-.42-.13-.97-.31-1.67-.61-2.93-1.27-4.85-4.22-5-4.42-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.68.53.25.61.85 2.1.93 2.25.08.15.13.33.02.53-.1.2-.16.33-.31.5-.15.18-.32.4-.46.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.65-.08.18-.2.76-.89.97-1.2.2-.3.4-.25.68-.15.27.1 1.75.82 2.05.97.3.15.5.23.57.35.08.13.08.75-.16 1.43z" />
+        </svg>
+        Chamar no WhatsApp
+      </a>
+      <div class="mt-9 text-sm text-creamdim tracking-wide">
+        <strong class="text-goldlight font-medium">(19) 98916-4782</strong> · <strong
+          class="text-goldlight font-medium">@jl_forneria</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-ink2 border-t border-gold/10 pt-16 pb-8">
+    <div class="max-w-[1180px] mx-auto px-7">
+      <div class="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] gap-10 pb-12 border-b border-gold/10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="images/logo.png" alt="J&amp;L Forneria" class="w-12 h-12 rounded-full object-cover">
+            <span class="font-display text-xl">J<span class="text-gold">&amp;</span>L Forneria</span>
+          </div>
+          <p class="text-creamdim text-[13px] leading-relaxed max-w-xs">Pizzas feitas com tempo, ingredientes e amor. Um
+            negócio de família, desde <span class="current-year"></span> — de geração em geração.</p>
+        </div>
+        <div>
+          <h5 class="text-xs tracking-[0.18em] uppercase text-gold mb-5 font-medium">Navegação</h5>
+          <ul class="space-y-3">
+            <li><a href="#sobre" class="text-creamdim text-[13px] hover:text-goldlight transition-colors">Sobre nós</a>
+            </li>
+            <li><a href="#cardapio"
+                class="text-creamdim text-[13px] hover:text-goldlight transition-colors">Cardápio</a></li>
+            <li><a href="#pedido" class="text-creamdim text-[13px] hover:text-goldlight transition-colors">Fazer
+                pedido</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-xs tracking-[0.18em] uppercase text-gold mb-5 font-medium">Fale com a gente</h5>
+          <ul class="space-y-3 mb-4">
+            <li><a href="https://wa.me/5519989164782" target="_blank" rel="noopener"
+                class="text-creamdim text-[13px] hover:text-goldlight transition-colors">(19) 98916-4782</a></li>
+            <li><a href="https://instagram.com/jl_forneria" target="_blank" rel="noopener"
+                class="text-creamdim text-[13px] hover:text-goldlight transition-colors">@jl_forneria</a></li>
+          </ul>
+          <div class="flex gap-3">
+            <a href="https://instagram.com/jl_forneria" target="_blank" rel="noopener" aria-label="Instagram"
+              class="w-9 h-9 rounded-full border border-wood flex items-center justify-center text-creamdim hover:border-gold hover:text-goldlight hover:-translate-y-0.5 transition-all">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" />
+              </svg>
+            </a>
+            <a href="https://wa.me/5519989164782" target="_blank" rel="noopener" aria-label="WhatsApp"
+              class="w-9 h-9 rounded-full border border-wood flex items-center justify-center text-creamdim hover:border-gold hover:text-goldlight hover:-translate-y-0.5 transition-all">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.32-1.96 1.4-.5.08-1.14.11-1.84-.12-.42-.13-.97-.31-1.67-.61-2.93-1.27-4.85-4.22-5-4.42-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.68.53.25.61.85 2.1.93 2.25.08.15.13.33.02.53-.1.2-.16.33-.31.5-.15.18-.32.4-.46.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.65-.08.18-.2.76-.89.97-1.2.2-.3.4-.25.68-.15.27.1 1.75.82 2.05.97.3.15.5.23.57.35.08.13.08.75-.16 1.43z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 text-xs text-creamdim">
+        <span>© <span class="current-year"></span> J&amp;L Forneria. Todos os direitos reservados.</span>
+        <span>Cardápio e valores sujeitos a alteração sem aviso prévio.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5519989164782" target="_blank" rel="noopener"
+    class="fixed right-6 bottom-6 z-[900] w-14 h-14 rounded-full flex items-center justify-center bg-gradient-to-br from-[#3fbf60] to-[#249c47] shadow-[0_10px_26px_-6px_rgba(36,156,71,0.6)] hover:scale-110 transition-transform"
+    aria-label="Chamar no WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
+      <path
+        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.32-1.96 1.4-.5.08-1.14.11-1.84-.12-.42-.13-.97-.31-1.67-.61-2.93-1.27-4.85-4.22-5-4.42-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.68.53.25.61.85 2.1.93 2.25.08.15.13.33.02.53-.1.2-.16.33-.31.5-.15.18-.32.4-.46.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.65-.08.18-.2.76-.89.97-1.2.2-.3.4-.25.68-.15.27.1 1.75.82 2.05.97.3.15.5.23.57.35.08.13.08.75-.16 1.43z" />
+    </svg>
+  </a>
+
+  <script>
+    // Sticky nav on scroll
+    const nav = document.getElementById('siteNav');
+    const navLogo = document.getElementById('navLogo');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY > 40;
+      nav.classList.toggle('bg-ink/95', scrolled);
+      nav.classList.toggle('backdrop-blur-md', scrolled);
+      nav.classList.toggle('shadow-[0_8px_30px_rgba(0,0,0,0.35)]', scrolled);
+      nav.classList.toggle('border-b', scrolled);
+      nav.classList.toggle('border-gold/10', scrolled);
+      nav.classList.toggle('py-3', scrolled);
+      nav.classList.toggle('py-5', !scrolled);
+      navLogo.classList.toggle('w-9', scrolled);
+      navLogo.classList.toggle('h-9', scrolled);
+      navLogo.classList.toggle('w-11', !scrolled);
+      navLogo.classList.toggle('h-11', !scrolled);
+    }, { passive: true });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    
+  const closeNav = document.getElementById('closeNav');
+  if (closeNav) closeNav.addEventListener('click', () => {
+    navToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navToggle.classList.remove('open');
+      navLinks.classList.remove('open');
+    }));
+
+    // Size toggle for menu prices
+    const sizeButtons = document.querySelectorAll('.size-btn');
+    const sizeNote = document.getElementById('sizeNote');
+    const priceEls = document.querySelectorAll('.price[data-broto]');
+    sizeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sizeButtons.forEach(b => {
+          b.classList.remove('active', 'bg-gold', 'text-[#1B1206]');
+          b.classList.add('text-creamdim');
+        });
+        btn.classList.add('active', 'bg-gold', 'text-[#1B1206]');
+        btn.classList.remove('text-creamdim');
+        const size = btn.dataset.size;
+        priceEls.forEach(p => { p.textContent = p.dataset[size]; });
+        sizeNote.textContent = size === 'broto'
+          ? 'Mostrando preços da pizza Broto (aprox. 15cm).'
+          : 'Mostrando preços da pizza Grande (aprox. 30cm).';
+      });
+    });
+
+
+  
+  document.querySelectorAll('.current-year').forEach(el => el.textContent = new Date().getFullYear());
+</script>
+</body>
+
+</html>
